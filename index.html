@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>近 10 年統測英文單字庫（106–115 學年度）｜互動搜尋・發音・翻卡測驗</title>
+  <meta name="description" content="完整整理 106 至 115 學年度四技二專統測共同科目英文歷屆試題單字，過濾基礎虛詞，附詞性、台灣繁體中文解釋、大考中心級別、出現年份、英文發音與互動翻卡測驗。" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231D395C'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23FAF8F4' font-family='Georgia,serif' font-weight='700' font-size='34'%3E單%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,500;0,700;1,500&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-container">
+    <!-- Top Masthead -->
+    <header class="masthead">
+      <div class="masthead-brand">
+        <p class="masthead-kicker">TVE English Lexicon · 106–115 學年度（2017–2026）</p>
+        <h1 class="masthead-title">近 10 年統測英文單字庫</h1>
+        <p class="masthead-subtitle">
+          收錄四技二專統測共同科目英文歷屆試題核心單字 <strong id="hdr-core-count">2,059</strong> 字（已過濾基礎虛詞與極基礎字），附詞性、繁體中文釋義、大考中心級別與字彙題考點標記。
+        </p>
+      </div>
+      <div class="masthead-actions">
+        <button id="btn-stats" class="btn" type="button" aria-expanded="false" aria-controls="stats-drawer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+          考情統計
+        </button>
+        <a id="btn-download-xlsx" class="btn" href="./近10年統測英文單字總整理_106-115.xlsx" download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          下載 Excel
+        </a>
+        <button id="toggle-theme" class="btn btn-icon" type="button" title="切換深色／淺色護眼模式" aria-label="切換深色或淺色模式">
+          <svg id="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg id="icon-sun" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Collapsible 10-Year Statistics Drawer -->
+    <section id="stats-drawer" class="stats-drawer" aria-label="近 10 年統測考情統計">
+      <div class="stats-grid">
+        <div class="stats-block">
+          <h2>核心單字依大考中心級別分布</h2>
+          <div id="stats-level-bars" class="bar-list"></div>
+        </div>
+        <div class="stats-block">
+          <h2>106–115 學年度各年核心單字數趨勢</h2>
+          <div id="stats-year-bars" class="bar-list"></div>
+        </div>
+      </div>
+      <p class="stats-footnote">
+        資料來源：技專校院入學測驗中心（TCTE）106–115 學年度四技二專統測「共同科目英文」正式公告試題（含 111–113 學年度閱讀測驗向量圖表文字補齊）；詞彙級別對照大考中心《高中英文參考詞彙表（111 學年度起適用）》。另已自動排除純人名、地名與縮寫共 <span id="stats-excluded-proper">327</span> 個。
+      </p>
+    </section>
+
+    <!-- Study Progress & Quick Launchers -->
+    <section class="study-strip" aria-label="學習進度與測驗工具">
+      <div class="progress-group">
+        <span class="progress-meta">
+          核心單字已熟記 <strong id="known-count">0</strong> / <strong id="total-core-count">2,059</strong>（<span id="known-pct">0%</span>）
+        </span>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="known-progressbar">
+          <div id="known-progress-fill" class="progress-fill"></div>
+        </div>
+      </div>
+      <div class="study-launchers">
+        <button id="btn-flashcards" class="btn btn-primary" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M12 4v16"/></svg>
+          翻卡背單字
+        </button>
+        <button id="btn-quiz" class="btn btn-amber" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          隨堂四選一測驗
+        </button>
+      </div>
+    </section>
+
+    <!-- Main Navigation Tabs -->
+    <nav class="tabs-bar" role="tablist" aria-label="詞庫分類">
+      <button id="tab-core" class="tab-btn active" role="tab" aria-selected="true" data-tab="core" type="button">
+        核心單字 <span id="count-tab-core" class="tab-count">2,059</span>
+      </button>
+      <button id="tab-vocab" class="tab-btn" role="tab" aria-selected="false" data-tab="vocab" type="button">
+        ★ 字彙題必背考點 <span id="count-tab-vocab" class="tab-count">370</span>
+      </button>
+      <button id="tab-bookmarks" class="tab-btn" role="tab" aria-selected="false" data-tab="bookmarks" type="button">
+        我的收藏 <span id="count-tab-bookmarks" class="tab-count">0</span>
+      </button>
+      <button id="tab-filtered" class="tab-btn" role="tab" aria-selected="false" data-tab="filtered" type="button">
+        已過濾基礎字 <span id="count-tab-filtered" class="tab-count">616</span>
+      </button>
+    </nav>
+
+    <!-- Search & Filter Controls -->
+    <section class="controls-panel" aria-label="搜尋與篩選條件">
+      <div class="controls-top">
+        <div class="search-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input id="search-input" class="search-input" type="search" placeholder="搜尋英文單字、中文解釋或詞性..." autocomplete="off" />
+          <span class="search-kbd">/</span>
+        </div>
+
+        <select id="filter-year" class="select-control" aria-label="依學年度篩選">
+          <option value="all">全部年份（106–115）</option>
+          <option value="115">115 學年度（2026）</option>
+          <option value="114">114 學年度（2025）</option>
+          <option value="113">113 學年度（2024）</option>
+          <option value="112">112 學年度（2023）</option>
+          <option value="111">111 學年度（2022）</option>
+          <option value="110">110 學年度（2021）</option>
+          <option value="109">109 學年度（2020）</option>
+          <option value="108">108 學年度（2019）</option>
+          <option value="107">107 學年度（2018）</option>
+          <option value="106">106 學年度（2017）</option>
+        </select>
+
+        <select id="filter-section" class="select-control" aria-label="依大題篩選">
+          <option value="all">全部大題</option>
+          <option value="字彙題">字彙題</option>
+          <option value="對話題">對話題</option>
+          <option value="綜合測驗">綜合測驗</option>
+          <option value="閱讀測驗">閱讀測驗</option>
+          <option value="非選擇題">非選擇題</option>
+        </select>
+
+        <select id="sort-select" class="select-control" aria-label="排序方式">
+          <option value="freq_years">高頻優先（年度數→次數）</option>
+          <option value="freq_total">總次數（高→低）</option>
+          <option value="alpha_asc">字母順序（A→Z）</option>
+          <option value="level_asc">級別（低→高）</option>
+          <option value="level_desc">級別（高→低）</option>
+        </select>
+      </div>
+
+      <div class="controls-bottom">
+        <div id="level-pills" class="level-pills" role="group" aria-label="依詞彙級別篩選">
+          <button class="pill-btn active" data-level="all" type="button">全部級別</button>
+          <button class="pill-btn" data-level="Level 1" type="button">Level 1</button>
+          <button class="pill-btn" data-level="Level 2" type="button">Level 2</button>
+          <button class="pill-btn" data-level="Level 3" type="button">Level 3</button>
+          <button class="pill-btn" data-level="Level 4" type="button">Level 4</button>
+          <button class="pill-btn" data-level="Level 5" type="button">Level 5</button>
+          <button class="pill-btn" data-level="Level 6" type="button">Level 6</button>
+          <button class="pill-btn" data-level="課外／衍生字" type="button">課外／衍生字</button>
+        </div>
+
+        <div class="study-toggles">
+          <label class="toggle-label">
+            <input id="toggle-mask" type="checkbox" />
+            遮蔽中文（點擊單列顯示）
+          </label>
+          <label class="toggle-label">
+            <input id="toggle-hide-known" type="checkbox" />
+            隱藏已熟記
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- Results Meta & Export -->
+    <div class="results-bar">
+      <div>
+        顯示符合條件 <strong id="match-count">0</strong> 筆單字（翻卡與測驗將以目前篩選結果出題）
+      </div>
+      <div class="results-actions">
+        <button id="btn-reset-filters" class="btn btn-ghost" type="button" style="display:none;">清除篩選</button>
+        <button id="btn-export-csv" class="btn btn-ghost" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/></svg>
+          匯出目前篩選 CSV
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Vocabulary List Table -->
+    <main class="table-shell">
+      <table class="vocab-table" aria-label="統測英文單字表">
+        <thead>
+          <tr>
+            <th class="col-idx col-center">#</th>
+            <th class="col-word">單字</th>
+            <th class="col-pos">詞性</th>
+            <th class="col-def">中文解釋</th>
+            <th class="col-level col-center">參考級別</th>
+            <th class="col-freq col-center">出現頻率</th>
+            <th class="col-years">出現學年度／大題</th>
+            <th class="col-act col-center">熟記／收藏</th>
+          </tr>
+        </thead>
+        <tbody id="vocab-tbody"></tbody>
+      </table>
+      <div id="empty-state" class="empty-state" style="display:none;">
+        <h3>找不到符合條件的單字</h3>
+        <p>請嘗試調整搜尋關鍵字、年份或詞彙級別篩選條件。</p>
+        <button id="btn-empty-reset" class="btn" type="button">重設所有篩選</button>
+      </div>
+    </main>
+
+    <!-- Pagination -->
+    <nav id="pagination" class="pagination" aria-label="分頁導覽"></nav>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <span>近 10 年四技二專統測英文單字整理（106–115 學年度）· 學習進度與收藏儲存於本機瀏覽器</span>
+      <span>點選 🔊 聆聽美式發音 · 按 <kbd>/</kbd> 快速搜尋</span>
+    </footer>
+  </div>
+
+  <!-- Flashcard Study Modal -->
+  <div id="flashcard-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="fc-modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="fc-modal-title" class="modal-title">翻卡背單字</h2>
+        <button id="fc-close" class="btn btn-ghost btn-icon" type="button" aria-label="關閉視窗">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="fc-meta-row">
+          <span id="fc-counter">1 / 10</span>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <span id="fc-level-badge" class="level-chip lv-2">Level 2</span>
+            <button id="fc-shuffle" class="btn btn-ghost" style="padding:4px 8px; font-size:0.8rem;" type="button">隨機洗牌</button>
+          </div>
+        </div>
+
+        <div id="fc-scene" class="fc-scene" tabindex="0" aria-label="單字卡，點擊或按空白鍵翻面">
+          <div id="fc-card" class="fc-card">
+            <div class="fc-face fc-front">
+              <div id="fc-word" class="fc-word">word</div>
+              <div id="fc-pos" class="fc-pos">n.</div>
+              <button id="fc-speak" class="btn btn-ghost" type="button" style="margin-top:4px;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                聽發音 (S)
+              </button>
+              <span class="fc-hint">點擊卡片或按空白鍵查看中文解釋</span>
+            </div>
+            <div class="fc-face fc-back">
+              <div id="fc-back-word" style="font-weight:700; font-size:1.1rem; color:var(--ink-secondary);">word</div>
+              <div id="fc-def" class="fc-def">中文解釋</div>
+              <div id="fc-extra" class="fc-hint"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="fc-controls">
+          <button id="fc-prev" class="btn" type="button">← 上一字</button>
+          <button id="fc-mark-known" class="btn" type="button">✓ 標記已熟記</button>
+          <button id="fc-mark-star" class="btn" type="button">☆ 收藏</button>
+          <button id="fc-next" class="btn btn-primary" type="button">下一字 →</button>
+        </div>
+        <p class="kbd-tips">快捷鍵：空白鍵 翻面 · ← / → 切換 · S 發音 · K 已熟記 · B 收藏</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4-Choice Quiz Modal -->
+  <div id="quiz-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="quiz-modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="quiz-modal-title" class="modal-title">隨堂四選一測驗</h2>
+        <button id="quiz-close" class="btn btn-ghost btn-icon" type="button" aria-label="關閉視窗">✕</button>
+      </div>
+      <div id="quiz-body" class="modal-body"></div>
+      <div id="quiz-footer" class="modal-footer">
+        <span id="quiz-progress-text" style="font-size:0.85rem; color:var(--ink-secondary);">第 1 / 10 題</span>
+        <button id="quiz-next" class="btn btn-primary" type="button" disabled>下一題 →</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
